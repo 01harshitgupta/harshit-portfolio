@@ -63,24 +63,45 @@ const Work = () => {
 
                   <div>
                     <div className="work-title-in">
-                    <h4>{project.title}</h4>
-                    {[2, 3, 4].includes(project.id) && (
-                    <a
-    href={project.link}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="live-link-btn"
-  >
-    Live 
-  </a>)}
+                      <h4>{project.title}</h4>
+                      <div className="work-title-links">
+                        {project.link && (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="live-link-btn"
+                          >
+                            Live
+                          </a>
+                        )}
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="github-link-btn"
+                          >
+                            GitHub
+                          </a>
+                        )}
+                      </div>
                     </div>
-                    <p>{project.category}</p>
+                    <p>
+                      {Array.isArray(project.category)
+                        ? project.category.join(" · ")
+                        : project.category}
+                    </p>
                   </div>
                 </div>
                 <h4>Tools and features</h4>
                 <p>{project.technologies}</p>
               </div>
-              <WorkImage image={project.image} alt={project.title} />
+              <WorkImage
+                image={project.image}
+                alt={project.title}
+                link={project.link || project.github}
+              />
             </div>
           ))}
         </div>

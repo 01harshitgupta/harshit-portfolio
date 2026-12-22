@@ -1,0 +1,208 @@
+.hg-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--surface-ink);
+  color: var(--ink-on-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Subtle architectural grid lines inside the loader */
+.hg-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(244, 240, 232, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 240, 232, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+
+.hg-loader-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 232, 0.62);
+}
+
+.hg-loader-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #fbf9f4;
+  font-weight: 600;
+}
+
+.hg-loader-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+}
+
+.hg-loader-skip {
+  border: 1px solid rgba(244, 240, 232, 0.22);
+  background: transparent;
+  color: rgba(244, 240, 232, 0.78);
+  padding: 0.36rem 0.72rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.hg-loader-skip:hover {
+  border-color: var(--accent);
+  color: #fbf9f4;
+}
+
+/* Centerpiece geometric emblem + animated wordmark */
+.hg-loader-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: 780px;
+}
+
+.hg-loader-emblem {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.hg-loader-rings {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+}
+
+.hg-loader-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  border: 1.5px solid rgba(244, 240, 232, 0.28);
+}
+
+.hg-loader-ring-inner {
+  position: absolute;
+  inset: 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.hg-loader-name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.2vw, 4.1rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #fbf9f4;
+}
+
+.hg-loader-name .hg-serif-italic {
+  color: #ff6e45;
+  font-size: 1.08em;
+}
+
+.hg-loader-logs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 1vw, 0.78rem);
+  color: rgba(244, 240, 232, 0.56);
+  min-height: 4.5rem;
+}
+
+.hg-loader-log-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hg-loader-log-ok {
+  color: #34d399;
+  font-weight: 600;
+}
+
+/* Bottom counter & progress bar */
+.hg-loader-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.hg-loader-counter-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hg-loader-status {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 232, 0.56);
+}
+
+.hg-loader-pct {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.6rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #fbf9f4;
+}
+
+.hg-loader-pct span {
+  color: #ff6e45;
+  font-size: 0.45em;
+  margin-left: 0.1em;
+}
+
+.hg-loader-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(244, 240, 232, 0.14);
+  overflow: hidden;
+}
+
+.hg-loader-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #ff805c);
+  transform-origin: left center;
+}

@@ -1,0 +1,148 @@
+.pf-approach {
+  position: relative;
+  padding: clamp(5rem, 10vw, 8.5rem) 0;
+  background: var(--bg);
+}
+
+.pf-approach-header {
+  margin-bottom: 3rem;
+}
+
+.pf-approach-header h2 {
+  margin-top: 0.6rem;
+}
+
+.pf-method-list {
+  position: relative;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(77, 124, 255, 0.12),
+      transparent 55%
+    ),
+    rgba(8, 11, 20, 0.55);
+}
+
+.pf-method-row {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  padding: 1.65rem clamp(1.15rem, 3vw, 2.25rem);
+  display: grid;
+  grid-template-columns: 3.2rem 1fr auto;
+  align-items: start;
+  gap: 1.2rem;
+  transition:
+    background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease,
+    padding 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pf-method-row:last-child {
+  border-bottom: none;
+}
+
+.pf-method-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-bright);
+  padding-top: 0.42rem;
+  transition: color 0.25s ease;
+}
+
+.pf-method-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-method-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.7vw, 2.15rem);
+  font-weight: 500;
+  color: #f4f7ff;
+  letter-spacing: -0.025em;
+  transition: color 0.25s ease;
+}
+
+.pf-method-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    margin-top 0.32s ease;
+}
+
+.pf-method-expand-inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pf-method-summary {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: rgba(5, 7, 13, 0.86);
+  max-width: 66ch;
+}
+
+.pf-method-proof {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(5, 7, 13, 0.72);
+  padding-top: 0.2rem;
+}
+
+.pf-method-plus {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  padding-top: 0.3rem;
+  transition: transform 0.3s ease, color 0.25s ease;
+}
+
+/* Active electric-blue expanded card state */
+.pf-method-row.is-active {
+  background: var(--accent);
+  padding-block: 2.1rem;
+}
+
+.pf-method-row.is-active .pf-method-num {
+  color: rgba(5, 7, 13, 0.68);
+  font-weight: 600;
+}
+
+.pf-method-row.is-active .pf-method-title {
+  color: #05070d;
+  font-weight: 600;
+}
+
+.pf-method-row.is-active .pf-method-expand {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0.8rem;
+}
+
+.pf-method-row.is-active .pf-method-plus {
+  color: #05070d;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 640px) {
+  .pf-method-row {
+    grid-template-columns: 2.3rem 1fr auto;
+    gap: 0.75rem;
+    padding: 1.35rem 1rem;
+  }
+}

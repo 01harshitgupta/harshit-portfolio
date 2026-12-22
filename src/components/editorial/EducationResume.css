@@ -1,0 +1,118 @@
+.hg-edu {
+  padding: clamp(4.5rem, 8vw, 7rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.hg-edu-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.hg-edu-list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.hg-edu-item {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr auto;
+  gap: 1.25rem;
+  align-items: baseline;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hg-edu-period {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.hg-edu-inst {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hg-edu-deg {
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.hg-edu-score {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.26rem 0.6rem;
+  border-radius: 4px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Resume Card */
+.hg-resume-card {
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.hg-resume-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.hg-resume-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.hg-resume-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hg-resume-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.hg-resume-actions a,
+.hg-resume-actions button {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .hg-edu-grid {
+    grid-template-columns: 1fr;
+  }
+  .hg-edu-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .hg-edu-score {
+    justify-self: start;
+    margin-top: 0.35rem;
+  }
+}

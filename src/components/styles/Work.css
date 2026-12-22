@@ -145,8 +145,37 @@
   background: #f09b07;
   transform: translateY(-2px);
 }
-.work-title-in{
+.work-title-in {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+}
+
+.work-title-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.github-link-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  color: var(--hack-green);
+  border: 1px solid var(--hack-grid);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.github-link-btn:hover {
+  cursor: pointer;
+  color: #000;
+  background: var(--hack-green);
+  border-color: var(--hack-green);
+  transform: translateY(-2px);
 }

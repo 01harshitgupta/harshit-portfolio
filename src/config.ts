@@ -1,3 +1,13 @@
+export interface Project {
+    id: number;
+    title: string;
+    category: string | string[];
+    technologies: string;
+    image: string;
+    link?: string;
+    github?: string;
+}
+
 export const config = {
     developer: {
         name: "Harshit",
@@ -16,6 +26,22 @@ export const config = {
     },
     experiences: [],
     projects: [
+        {
+            id: 6,
+            title: "searchX",
+            category: ["Systems", "Full Stack"],
+            technologies: "C++20, CMake, Node.js, Express.js, Next.js 15, TailwindCSS, PostgreSQL, Redis",
+            image: "/images/project-5.webp",
+            github: "https://github.com/01harshitgupta/searchX"
+        },
+        {
+            id: 7,
+            title: "CreatorStack",
+            category: ["Full Stack", "Marketplace"],
+            technologies: "React 19, TypeScript, Vite, TailwindCSS, Firebase Auth, Firestore, Firebase Storage",
+            image: "/images/placeholder.webp",
+            github: "https://github.com/01harshitgupta/CreatorStack"
+        },
         {
             id: 1,
             title: "AI-Based Internship Recommendation System",
@@ -57,7 +83,7 @@ export const config = {
         },
         
      
-    ],
+    ] as Project[],
     contact: {
         email: "guptaharshit2501@gmail.com",
         github: "https://github.com/01harshitgupta",

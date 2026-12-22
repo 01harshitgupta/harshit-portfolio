@@ -1,0 +1,315 @@
+.pf-skills {
+  position: relative;
+  padding: clamp(5rem, 10vw, 8.5rem) 0;
+  background: radial-gradient(
+      ellipse 70% 45% at 50% 35%,
+      rgba(77, 124, 255, 0.09) 0%,
+      transparent 70%
+    ),
+    var(--bg);
+}
+
+.pf-skills-header {
+  margin-bottom: 2.6rem;
+}
+
+.pf-skills-header h2 {
+  margin-top: 0.6rem;
+}
+
+.pf-skills-header .pf-section-sub {
+  margin-top: 0.7rem;
+}
+
+/* macOS IDE window */
+.pf-ide {
+  border-radius: 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #080b14;
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(77, 124, 255, 0.08);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.pf-ide-titlebar {
+  height: 44px;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0c101c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pf-ide-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pf-ide-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.pf-ide-dot.r { background: #ff5f57; }
+.pf-ide-dot.y { background: #febc2e; }
+.pf-ide-dot.g { background: #28c840; }
+
+.pf-ide-title {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.pf-ide-badge {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-bright);
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(77, 124, 255, 0.12);
+  border: 1px solid rgba(77, 124, 255, 0.28);
+}
+
+.pf-ide-main {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 420px;
+}
+
+/* Explorer sidebar */
+.pf-ide-sidebar {
+  background: #070a12;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.9rem 0;
+}
+
+.pf-ide-side-label {
+  padding: 0 1rem 0.65rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+}
+
+.pf-ide-folder {
+  padding: 0.35rem 1rem;
+  font-size: 0.74rem;
+  color: #dfe6ff;
+  font-weight: 500;
+}
+
+.pf-ide-file-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 0.45rem 1rem 0.45rem 1.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.pf-ide-file-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6ecff;
+}
+
+.pf-ide-file-btn.is-active {
+  background: rgba(77, 124, 255, 0.16);
+  color: #ffffff;
+  border-left: 2px solid var(--accent);
+}
+
+/* Editor column */
+.pf-ide-editor-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pf-ide-tabs {
+  display: flex;
+  overflow-x: auto;
+  background: #0a0e18;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pf-ide-tab {
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  padding: 0.62rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.pf-ide-tab:hover {
+  color: #e8eeff;
+}
+
+.pf-ide-tab.is-active {
+  background: #080b14;
+  color: #ffffff;
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.pf-ide-code {
+  flex: 1;
+  padding: 1.15rem 0;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.72;
+}
+
+.pf-code-line {
+  display: grid;
+  grid-template-columns: 3.1rem 1fr;
+  padding: 0 1rem 0 0;
+}
+
+.pf-code-line:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.pf-line-num {
+  text-align: right;
+  padding-right: 1rem;
+  color: rgba(161, 169, 189, 0.36);
+  user-select: none;
+}
+
+.pf-line-text {
+  white-space: pre;
+  color: #d6dff7;
+}
+
+.pf-line-comment {
+  color: #6b7694;
+  font-style: italic;
+}
+
+.pf-dep-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0 0.25rem;
+  margin-left: -0.25rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  color: #93c5fd;
+  text-align: left;
+  white-space: pre;
+  justify-self: start;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.pf-dep-btn:hover,
+.pf-dep-btn.is-selected {
+  background: rgba(77, 124, 255, 0.18);
+  border-color: rgba(77, 124, 255, 0.48);
+  color: #ffffff;
+}
+
+/* Terminal drawer */
+.pf-ide-terminal {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: #05070e;
+  padding: 0.78rem 1.1rem;
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+.pf-term-head {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.pf-term-line {
+  color: #9ea8c4;
+}
+
+.pf-term-line.is-cmd {
+  color: #e6eeff;
+}
+
+.pf-term-line.is-info {
+  color: var(--accent-bright);
+}
+
+/* Status bar */
+.pf-ide-statusbar {
+  height: 32px;
+  padding: 0 1rem;
+  background: #0c1222;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.pf-status-left,
+.pf-status-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pf-term-toggle {
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--accent-bright);
+  padding: 0.1rem 0.25rem;
+}
+
+.pf-term-toggle:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 780px) {
+  .pf-ide-main {
+    grid-template-columns: 1fr;
+  }
+  .pf-ide-sidebar {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.6rem;
+  }
+  .pf-ide-side-label,
+  .pf-ide-folder {
+    display: none;
+  }
+  .pf-ide-file-btn {
+    width: auto;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.45rem;
+    border-left: none !important;
+  }
+  .pf-status-hide-sm {
+    display: none;
+  }
+}
